@@ -1,0 +1,121 @@
+{
+  "reference_date": "2026-12-09",
+  "scenarios": [
+    {
+      "scenario_id": "SC-01",
+      "short_label": "Standard Symposium",
+      "scenario_title": "Baseline Technical Symposium (Balanced Resources)",
+      "category": "Standard Baseline",
+      "input": {
+        "event_name": "TechNova Annual Symposium 2026",
+        "event_date": "2026-12-28",
+        "audience_size": 300,
+        "budget": 85000,
+        "venue": "Main Auditorium",
+        "venue_capacity": 400,
+        "volunteer_count": 18,
+        "tracks": 1,
+        "objectives": "Host 2 industry AI keynotes, a hands-on prompt engineering lab, and a student project expo.",
+        "special_notes": ""
+      },
+      "expected": {
+        "must_pass": true,
+        "expect_capacity_conflict": false,
+        "expect_compressed": false
+      }
+    },
+    {
+      "scenario_id": "SC-02",
+      "short_label": "Budget Limitation",
+      "scenario_title": "Severe Budget Limitation (Micro-Budget Coding Hackathon)",
+      "category": "Budget Limitation",
+      "input": {
+        "event_name": "CodeSprint 12-Hour Campus Hackathon",
+        "event_date": "2026-12-30",
+        "audience_size": 250,
+        "budget": 12000,
+        "venue": "Main Auditorium",
+        "venue_capacity": 400,
+        "volunteer_count": 15,
+        "tracks": 1,
+        "objectives": "Run a zero-waste student coding hackathon with peer mentoring, live demo judging, and digital certificates.",
+        "special_notes": "Strict budget freeze — no paid catering or flex printing."
+      },
+      "expected": {
+        "must_pass": true,
+        "expect_frugal_mode": true,
+        "expect_budget_conflict": true
+      }
+    },
+    {
+      "scenario_id": "SC-03",
+      "short_label": "Resource Conflict",
+      "scenario_title": "Resource & Capacity Conflict (450 Students in 200-Seat Hall + 6 Volunteers + Lab Clash)",
+      "category": "Resource Conflict",
+      "input": {
+        "event_name": "AI & Cloud Computing Summit",
+        "event_date": "2026-12-26",
+        "audience_size": 450,
+        "budget": 60000,
+        "venue": "Seminar Hall",
+        "venue_capacity": 200,
+        "volunteer_count": 6,
+        "tracks": 1,
+        "objectives": "Deliver cloud architecture bootcamp and live deployment demos for CS & IT students.",
+        "special_notes": "Overlapping lab booking reported in adjacent block."
+      },
+      "expected": {
+        "must_pass": true,
+        "expect_capacity_conflict": true,
+        "expect_volunteer_conflict": true,
+        "expect_schedule_clash": true
+      }
+    },
+    {
+      "scenario_id": "SC-04",
+      "short_label": "Short-Notice Sprint",
+      "scenario_title": "Compressed 5-Day Short-Notice Security Workshop",
+      "category": "Timeline Compression",
+      "input": {
+        "event_name": "CyberSecurity Awareness & CTF Workshop",
+        "event_date": "2026-12-14",
+        "audience_size": 120,
+        "budget": 25000,
+        "venue": "Computer Lab Block B",
+        "venue_capacity": 120,
+        "volunteer_count": 8,
+        "tracks": 1,
+        "objectives": "Conduct hands-on web security lab and mini Capture-The-Flag challenge in 5 days turnaround.",
+        "special_notes": "Urgent 5-day turnaround requested by Department Head."
+      },
+      "expected": {
+        "must_pass": true,
+        "expect_compressed": true,
+        "expect_capacity_conflict": false
+      }
+    },
+    {
+      "scenario_id": "SC-05",
+      "short_label": "Multi-Track TechFest",
+      "scenario_title": "Large-Scale 3-Track Inter-College TechFest",
+      "category": "Multi-Track Scale",
+      "input": {
+        "event_name": "InnovateX National Inter-College TechFest",
+        "event_date": "2027-01-14",
+        "audience_size": 800,
+        "budget": 250000,
+        "venue": "Main Ground + 3 Seminar Halls",
+        "venue_capacity": 1000,
+        "volunteer_count": 45,
+        "tracks": 3,
+        "objectives": "Execute 3 simultaneous tracks (AI Expo, Robotics Arena, Startup Pitch), sponsor stalls, and evening valedictory.",
+        "special_notes": ""
+      },
+      "expected": {
+        "must_pass": true,
+        "expect_multitrack_task": true,
+        "expect_capacity_conflict": false
+      }
+    }
+  ]
+}

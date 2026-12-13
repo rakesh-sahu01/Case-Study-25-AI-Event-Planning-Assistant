@@ -1,0 +1,113 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EventFlowAI//CaseStudy25//EN
+X-WR-CALNAME:TechNova Annual Symposium 2026 Deadlines
+BEGIN:VEVENT
+UID:VEN-01-20261212@eventflow.local
+DTSTART;VALUE=DATE:20261212
+SUMMARY:[Critical] VEN-01: Secure HOD & Estate Booking NOC for Main Auditorium
+DESCRIPTION:Owner=Venue Coordinator | Workstream=Venue Arrangements | Deliverable=Signed Venue & Power NOC
+END:VEVENT
+BEGIN:VEVENT
+UID:REG-01-20261213@eventflow.local
+DTSTART;VALUE=DATE:20261213
+SUMMARY:[Critical] REG-01: Configure Registration Portal & QR Cap (280)
+DESCRIPTION:Owner=Registration Lead | Workstream=Registrations | Deliverable=Live registration form + waitlist
+END:VEVENT
+BEGIN:VEVENT
+UID:SPK-01-20261214@eventflow.local
+DTSTART;VALUE=DATE:20261214
+SUMMARY:[Critical] SPK-01: Confirm 2 Speakers/Mentors & Send Formal Invites
+DESCRIPTION:Owner=Program & Speaker Lead | Workstream=Speakers | Deliverable=Speaker confirmations + bios
+END:VEVENT
+BEGIN:VEVENT
+UID:PRM-01-20261214@eventflow.local
+DTSTART;VALUE=DATE:20261214
+SUMMARY:[High] PRM-01: Create Digital Poster Kit, Promo Reel & Dept Notice
+DESCRIPTION:Owner=Design & Media Lead | Workstream=Promotional Activities | Deliverable=Poster pack + QR campaign
+END:VEVENT
+BEGIN:VEVENT
+UID:VOL-01-20261216@eventflow.local
+DTSTART;VALUE=DATE:20261216
+SUMMARY:[High] VOL-01: Recruit & Roster 25 Volunteers Across 6 Teams
+DESCRIPTION:Owner=Volunteer Coordinator | Workstream=Volunteers | Deliverable=Shift matrix + phone directory
+END:VEVENT
+BEGIN:VEVENT
+UID:PRM-02-20261218@eventflow.local
+DTSTART;VALUE=DATE:20261218
+SUMMARY:[High] PRM-02: Execute Classroom Pitches & Club Cross-Promotion
+DESCRIPTION:Owner=Outreach Coordinator | Workstream=Promotional Activities | Deliverable=Outreach tracker
+END:VEVENT
+BEGIN:VEVENT
+UID:REG-02-20261219@eventflow.local
+DTSTART;VALUE=DATE:20261219
+SUMMARY:[High] REG-02: Automate QR Pass Confirmation & T-24h Reminder
+DESCRIPTION:Owner=Registration Lead | Workstream=Registrations | Deliverable=Auto-email QR pass pipeline
+END:VEVENT
+BEGIN:VEVENT
+UID:LOG-01-20261222@eventflow.local
+DTSTART;VALUE=DATE:20261222
+SUMMARY:[High] LOG-01: Procure Water, Refreshment Kits & First-Aid Box
+DESCRIPTION:Owner=Logistics Lead | Workstream=Technical & Logistics | Deliverable=Vendor PO + inventory sheet
+END:VEVENT
+BEGIN:VEVENT
+UID:VEN-02-20261223@eventflow.local
+DTSTART;VALUE=DATE:20261223
+SUMMARY:[High] VEN-02: Prepare Seating Plan, Exits & Accessibility Layout
+DESCRIPTION:Owner=Venue Coordinator | Workstream=Venue Arrangements | Deliverable=Floor plan + directional signage
+END:VEVENT
+BEGIN:VEVENT
+UID:VOL-03-20261224@eventflow.local
+DTSTART;VALUE=DATE:20261224
+SUMMARY:[Medium] VOL-03: Launch Live Ops Channel & Day-Of Checkpoints
+DESCRIPTION:Owner=Student General Secretary | Workstream=Volunteers | Deliverable=Ops group + duty cards
+END:VEVENT
+BEGIN:VEVENT
+UID:SPK-02-20261225@eventflow.local
+DTSTART;VALUE=DATE:20261225
+SUMMARY:[High] SPK-02: Collect Presentation Decks & Prep Faculty Backup Talk
+DESCRIPTION:Owner=Program & Speaker Lead | Workstream=Speakers | Deliverable=Verified slides + backup speaker
+END:VEVENT
+BEGIN:VEVENT
+UID:LOG-02-20261225@eventflow.local
+DTSTART;VALUE=DATE:20261225
+SUMMARY:[High] LOG-02: Configure QR Feedback Form & Auto-Certificate Trigger
+DESCRIPTION:Owner=Automation Lead | Workstream=Technical & Logistics | Deliverable=Feedback QR + automation hook
+END:VEVENT
+BEGIN:VEVENT
+UID:REG-03-20261226@eventflow.local
+DTSTART;VALUE=DATE:20261226
+SUMMARY:[High] REG-03: Set Up QR Check-In Counters & E-Certificate Merge
+DESCRIPTION:Owner=Registration Team | Workstream=Registrations | Deliverable=3 check-in desks + cert template
+END:VEVENT
+BEGIN:VEVENT
+UID:SPK-03-20261226@eventflow.local
+DTSTART;VALUE=DATE:20261226
+SUMMARY:[Medium] SPK-03: Arrange Speaker Escort, Hospitality & Mementos
+DESCRIPTION:Owner=Hospitality Lead | Workstream=Speakers | Deliverable=Hospitality sheet + mementos
+END:VEVENT
+BEGIN:VEVENT
+UID:VEN-03-20261227@eventflow.local
+DTSTART;VALUE=DATE:20261227
+SUMMARY:[Critical] VEN-03: Run AV, Mic, Projector & Wi-Fi Load Dry-Run
+DESCRIPTION:Owner=Tech & Venue Lead | Workstream=Venue Arrangements | Deliverable=Signed AV pre-flight checklist
+END:VEVENT
+BEGIN:VEVENT
+UID:VOL-02-20261227@eventflow.local
+DTSTART;VALUE=DATE:20261227
+SUMMARY:[Critical] VOL-02: Conduct Mandatory Pre-Event Briefing & Dry Run
+DESCRIPTION:Owner=Volunteer Coordinator | Workstream=Volunteers | Deliverable=Briefing attendance + escalation sheet
+END:VEVENT
+BEGIN:VEVENT
+UID:PRM-03-20261230@eventflow.local
+DTSTART;VALUE=DATE:20261230
+SUMMARY:[Medium] PRM-03: Publish Event Photos & Post-Event Impact Summary
+DESCRIPTION:Owner=Design & Media Lead | Workstream=Promotional Activities | Deliverable=Media folder + newsletter brief
+END:VEVENT
+BEGIN:VEVENT
+UID:LOG-03-20261230@eventflow.local
+DTSTART;VALUE=DATE:20261230
+SUMMARY:[High] LOG-03: Reconcile Bills & Submit Final Audit Report
+DESCRIPTION:Owner=Finance Lead | Workstream=Technical & Logistics | Deliverable=Signed financial closure
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <linearGradient id="topgrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="700" fill="#f8fafc"/>
+  <rect width="1200" height="72" fill="url(#topgrad)"/>
+  <text x="34" y="33" fill="#ffffff" font-size="21" font-weight="700">EventFlow AI (Case Study 25) — System &amp; Automation Architecture</text>
+  <text x="34" y="55" fill="#cbd5e1" font-size="13">Unit 2 (5-Step Prompt Chain) • Unit 4 (Persistent Rule-Based Automation) • Unit 5 (CO5 Validation &amp; Responsible AI)</text>
+
+  <!-- 1. Intake -->
+  <rect x="34" y="102" width="220" height="260" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="34" y="102" width="220" height="36" rx="12" fill="#2563eb"/>
+  <text x="144" y="125" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">1. EVENT INTAKE</text>
+  <text x="50" y="164" fill="#0f172a" font-size="12.5" font-weight="600">• Event Name &amp; Tracks</text>
+  <text x="50" y="191" fill="#0f172a" font-size="12.5" font-weight="600">• Event Date (Anchor)</text>
+  <text x="50" y="218" fill="#0f172a" font-size="12.5" font-weight="600">• Audience Size</text>
+  <text x="50" y="245" fill="#0f172a" font-size="12.5" font-weight="600">• Approved Budget (INR)</text>
+  <text x="50" y="272" fill="#0f172a" font-size="12.5" font-weight="600">• Venue &amp; Capacity</text>
+  <text x="50" y="299" fill="#0f172a" font-size="12.5" font-weight="600">• Volunteers &amp; Objectives</text>
+  <text x="50" y="338" fill="#64748b" font-size="11.5">Clean View 1 Form / Scenarios</text>
+
+  <line x1="254" y1="232" x2="294" y2="232" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- 2. 5-Step Prompt Chain -->
+  <rect x="298" y="102" width="560" height="390" rx="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="298" y="102" width="560" height="36" rx="12" fill="#0f172a"/>
+  <text x="578" y="125" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">2. CONNECTED 5-STEP PROMPT CHAIN (JSON PASSED FORWARD)</text>
+
+  <rect x="320" y="154" width="244" height="86" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="332" y="176" fill="#1e3a8a" font-size="13" font-weight="700">Step 1: Task Decomposition</text>
+  <text x="332" y="196" fill="#334155" font-size="11.5">18-19 tasks across 6 college teams</text>
+  <text x="332" y="214" fill="#334155" font-size="11.5">+ deliverables &amp; effort hours</text>
+
+  <line x1="564" y1="197" x2="594" y2="197" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="598" y="154" width="240" height="86" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="610" y="176" fill="#065f46" font-size="13" font-weight="700">Step 2: Resource &amp; Budget</text>
+  <text x="610" y="196" fill="#334155" font-size="11.5">Budget cap math, Frugal Mode,</text>
+  <text x="610" y="214" fill="#334155" font-size="11.5">Capacity &amp; Volunteer conflicts</text>
+
+  <path d="M 718 240 L 718 258 L 442 258 L 442 272" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="320" y="276" width="244" height="86" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="332" y="298" fill="#92400e" font-size="13" font-weight="700">Step 3: T-Minus Scheduling</text>
+  <text x="332" y="318" fill="#334155" font-size="11.5">ISO deadlines, Sprint Compression</text>
+  <text x="332" y="336" fill="#334155" font-size="11.5">(&lt;10d) &amp; Event-Day Run-of-Show</text>
+
+  <line x1="564" y1="319" x2="594" y2="319" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="598" y="276" width="240" height="86" rx="8" fill="#fef2f2" stroke="#ef4444"/>
+  <text x="610" y="298" fill="#991b1b" font-size="13" font-weight="700">Step 4: Risk &amp; Conflict Audit</text>
+  <text x="610" y="318" fill="#334155" font-size="11.5">Likelihood x Impact scoring across</text>
+  <text x="610" y="336" fill="#334155" font-size="11.5">5+ domains + Day-Of fallbacks</text>
+
+  <path d="M 718 362 L 718 380 L 578 380 L 578 394" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="320" y="398" width="518" height="76" rx="8" fill="#f5f3ff" stroke="#8b5cf6"/>
+  <text x="336" y="421" fill="#5b21b6" font-size="13" font-weight="700">Step 5: Exec Brief, 4 Stakeholder Emails &amp; Responsible AI Guardrails</text>
+  <text x="336" y="443" fill="#334155" font-size="12">Enforces [PLACEHOLDER] tags, Student PII 30-day purge &amp; 3 Human Sign-Off Gates</text>
+
+  <line x1="858" y1="232" x2="898" y2="232" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- 3. CO5 Validator -->
+  <rect x="902" y="102" width="264" height="230" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="902" y="102" width="264" height="36" rx="12" fill="#059669"/>
+  <text x="1034" y="125" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">3. CO5 VALIDATION GATE</text>
+  <text x="918" y="164" fill="#0f172a" font-size="12.5" font-weight="600">✓ 6-Workstream Coverage</text>
+  <text x="918" y="191" fill="#0f172a" font-size="12.5" font-weight="600">✓ Budget Cap Math (&lt;= Cap)</text>
+  <text x="918" y="218" fill="#0f172a" font-size="12.5" font-weight="600">✓ Date &amp; Run-of-Show Check</text>
+  <text x="918" y="245" fill="#0f172a" font-size="12.5" font-weight="600">✓ Capacity &amp; Risk Sensitivity</text>
+  <text x="918" y="272" fill="#0f172a" font-size="12.5" font-weight="600">✓ Placeholder &amp; Privacy Gate</text>
+  <rect x="918" y="290" width="232" height="28" rx="6" fill="#d1fae5"/>
+  <text x="1034" y="309" fill="#065f46" font-size="12" font-weight="700" text-anchor="middle">100/100 Score Across 5 Scenarios</text>
+
+  <path d="M 1034 332 L 1034 506 L 600 506 L 600 522" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+
+  <!-- 4. Real Automation Engine -->
+  <rect x="34" y="526" width="1132" height="146" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <rect x="34" y="526" width="1132" height="36" rx="12" fill="#d97706"/>
+  <text x="600" y="549" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">4. PERSISTENT RULE-BASED AUTOMATION ENGINE (data/runtime_state.json)</text>
+
+  <rect x="54" y="576" width="256" height="80" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="182" y="598" fill="#92400e" font-size="12.5" font-weight="700" text-anchor="middle">AUTO-ALLOCATE &amp; GUARD</text>
+  <text x="182" y="618" fill="#334155" font-size="11.5" text-anchor="middle">Assigns leads, calculates team</text>
+  <text x="182" y="636" fill="#334155" font-size="11.5" text-anchor="middle">hours &amp; holds promo on conflicts</text>
+
+  <rect x="332" y="576" width="256" height="80" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="460" y="598" fill="#92400e" font-size="12.5" font-weight="700" text-anchor="middle">DEADLINE-WATCHER</text>
+  <text x="460" y="618" fill="#334155" font-size="11.5" text-anchor="middle">Tracks simulated/live clock;</text>
+  <text x="460" y="636" fill="#334155" font-size="11.5" text-anchor="middle">fires Due-Soon &amp; Overdue alerts</text>
+
+  <rect x="610" y="576" width="256" height="80" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="738" y="598" fill="#92400e" font-size="12.5" font-weight="700" text-anchor="middle">ARTIFACT-SYNC</text>
+  <text x="738" y="618" fill="#334155" font-size="11.5" text-anchor="middle">Auto-updates task_tracker.csv,</text>
+  <text x="738" y="636" fill="#334155" font-size="11.5" text-anchor="middle">event_deadlines.ics &amp; plan.md</text>
+
+  <rect x="888" y="576" width="258" height="80" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="1017" y="598" fill="#92400e" font-size="12.5" font-weight="700" text-anchor="middle">WEBHOOK-DISPATCH &amp; LOG</text>
+  <text x="1017" y="618" fill="#334155" font-size="11.5" text-anchor="middle">Sends live POST to Webhook / Slack</text>
+  <text x="1017" y="636" fill="#334155" font-size="11.5" text-anchor="middle">&amp; logs every trigger in audit log</text>
+</svg>

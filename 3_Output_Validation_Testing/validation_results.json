@@ -1,0 +1,124 @@
+{
+  "total": 5,
+  "passed_count": 5,
+  "all_passed": true,
+  "results": [
+    {
+      "scenario_id": "SC-01",
+      "category": "Standard Baseline",
+      "scenario_title": "Baseline Technical Symposium (Balanced Resources)",
+      "event_name": "TechNova Annual Symposium 2026",
+      "audience_size": 300,
+      "budget": 85000,
+      "allocated": 85000,
+      "budget_mode": "Standard Balanced Departmental Mode",
+      "schedule_mode": "Standard Backward Schedule (19 days runway)",
+      "tasks_count": 18,
+      "conflicts": [],
+      "readiness": 95,
+      "validation_score": "100/100",
+      "assertions": {
+        "co5_validation_passed": true,
+        "budget_under_cap": true,
+        "capacity_conflict_check": true,
+        "compressed_schedule_check": true
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "SC-02",
+      "category": "Budget Limitation",
+      "scenario_title": "Severe Budget Limitation (Micro-Budget Coding Hackathon)",
+      "event_name": "CodeSprint 12-Hour Campus Hackathon",
+      "audience_size": 250,
+      "budget": 12000,
+      "allocated": 12000,
+      "budget_mode": "Micro-Budget Frugal Mode (Digital-First & Zero-Waste)",
+      "schedule_mode": "Standard Backward Schedule (21 days runway)",
+      "tasks_count": 19,
+      "conflicts": [
+        "Severe Budget Limitation"
+      ],
+      "readiness": 89,
+      "validation_score": "100/100",
+      "assertions": {
+        "co5_validation_passed": true,
+        "budget_under_cap": true,
+        "frugal_mode_activated": true,
+        "budget_conflict_flagged": true
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "SC-03",
+      "category": "Resource Conflict",
+      "scenario_title": "Resource & Capacity Conflict (450 Students in 200-Seat Hall + 6 Volunteers + Lab Clash)",
+      "event_name": "AI & Cloud Computing Summit",
+      "audience_size": 450,
+      "budget": 60000,
+      "allocated": 60000,
+      "budget_mode": "Standard Balanced Departmental Mode",
+      "schedule_mode": "Standard Backward Schedule (17 days runway)",
+      "tasks_count": 18,
+      "conflicts": [
+        "Venue Capacity Mismatch",
+        "Volunteer Staffing Shortage",
+        "Operational / Schedule Clash Flagged"
+      ],
+      "readiness": 65,
+      "validation_score": "100/100",
+      "assertions": {
+        "co5_validation_passed": true,
+        "budget_under_cap": true,
+        "capacity_conflict_check": true,
+        "volunteer_conflict_flagged": true,
+        "schedule_clash_flagged": true
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "SC-04",
+      "category": "Timeline Compression",
+      "scenario_title": "Compressed 5-Day Short-Notice Security Workshop",
+      "event_name": "CyberSecurity Awareness & CTF Workshop",
+      "audience_size": 120,
+      "budget": 25000,
+      "allocated": 25000,
+      "budget_mode": "Standard Balanced Departmental Mode",
+      "schedule_mode": "Compressed Sprint Schedule (5 days left)",
+      "tasks_count": 18,
+      "conflicts": [],
+      "readiness": 83,
+      "validation_score": "100/100",
+      "assertions": {
+        "co5_validation_passed": true,
+        "budget_under_cap": true,
+        "capacity_conflict_check": true,
+        "compressed_schedule_check": true
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "SC-05",
+      "category": "Multi-Track Scale",
+      "scenario_title": "Large-Scale 3-Track Inter-College TechFest",
+      "event_name": "InnovateX National Inter-College TechFest",
+      "audience_size": 800,
+      "budget": 250000,
+      "allocated": 250000,
+      "budget_mode": "Multi-Track Flagship Scale Mode",
+      "schedule_mode": "Standard Backward Schedule (36 days runway)",
+      "tasks_count": 19,
+      "conflicts": [],
+      "readiness": 95,
+      "validation_score": "100/100",
+      "assertions": {
+        "co5_validation_passed": true,
+        "budget_under_cap": true,
+        "capacity_conflict_check": true,
+        "multitrack_task_created": true
+      },
+      "passed": true
+    }
+  ]
+}

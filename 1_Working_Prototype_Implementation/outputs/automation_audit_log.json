@@ -1,0 +1,87 @@
+{
+  "event_name": "TechNova Annual Symposium 2026",
+  "simulated_date": "2026-12-09",
+  "team_workload": [
+    {
+      "workstream": "Venue Arrangements",
+      "lead_role": "Venue Coordinator",
+      "volunteers": 3,
+      "total_tasks": 3,
+      "completed_tasks": 0,
+      "overdue_tasks": 0,
+      "due_soon_tasks": 1,
+      "total_hours": 10
+    },
+    {
+      "workstream": "Registrations",
+      "lead_role": "Registration Lead",
+      "volunteers": 4,
+      "total_tasks": 3,
+      "completed_tasks": 0,
+      "overdue_tasks": 0,
+      "due_soon_tasks": 0,
+      "total_hours": 11
+    },
+    {
+      "workstream": "Speakers",
+      "lead_role": "Program & Speaker Lead",
+      "volunteers": 2,
+      "total_tasks": 3,
+      "completed_tasks": 0,
+      "overdue_tasks": 0,
+      "due_soon_tasks": 0,
+      "total_hours": 12
+    },
+    {
+      "workstream": "Promotional Activities",
+      "lead_role": "Design & Media Lead",
+      "volunteers": 3,
+      "total_tasks": 3,
+      "completed_tasks": 0,
+      "overdue_tasks": 0,
+      "due_soon_tasks": 0,
+      "total_hours": 13
+    },
+    {
+      "workstream": "Volunteers",
+      "lead_role": "Volunteer Coordinator",
+      "volunteers": 3,
+      "total_tasks": 3,
+      "completed_tasks": 0,
+      "overdue_tasks": 0,
+      "due_soon_tasks": 0,
+      "total_hours": 8
+    },
+    {
+      "workstream": "Technical & Logistics",
+      "lead_role": "Logistics Lead",
+      "volunteers": 3,
+      "total_tasks": 3,
+      "completed_tasks": 0,
+      "overdue_tasks": 0,
+      "due_soon_tasks": 0,
+      "total_hours": 10
+    }
+  ],
+  "active_notifications": [
+    {
+      "level": "REMINDER",
+      "rule": "DEADLINE-WATCHER",
+      "task_id": "VEN-01",
+      "recipient": "Venue Coordinator",
+      "message": "[VEN-01] 'Secure HOD & Estate Booking NOC for Main Auditorium' is due in 3 day(s) on 2026-12-12."
+    }
+  ],
+  "audit_log": [
+    {
+      "timestamp": "2026-12-10T11:04:18",
+      "trigger": "EVENT_PLAN_GENERATED",
+      "simulated_date": "2026-12-09",
+      "actions": [
+        "AUTO-ALLOCATE: Assigned 18 tasks across 6 leads & 18 volunteers.",
+        "DEADLINE-WATCHER: Evaluated 18 deadlines -> 1 active alerts.",
+        "ARTIFACT-SYNC: Exported execution_plan.md, task_tracker.csv, and event_deadlines.ics."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventFlow AI — College Event Planner</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Clean Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EF</div>
+        <div>
+          <div class="brand-name">EventFlow AI</div>
+          <div class="brand-sub" id="activeEventTag">Loading event...</div>
+        </div>
+      </div>
+
+      <nav class="top-nav" id="topNav">
+        <button class="nav-pill active" data-view="intake">Create Event</button>
+        <button class="nav-pill" data-view="plan">Event Plan</button>
+        <button class="nav-pill" data-view="chain">AI Prompts</button>
+        <button class="nav-pill" data-view="automation">Tasks &amp; Automation</button>
+        <button class="nav-pill" data-view="risks">Risks &amp; Emails</button>
+        <button class="nav-pill" data-view="testing">Test Cases</button>
+      </nav>
+
+      <div class="export-menu-wrap">
+        <button type="button" class="btn btn-soft" id="btnExportToggle">Export ▾</button>
+        <div class="export-dropdown hidden" id="exportDropdown">
+          <a href="/api/export/markdown">Execution Plan (.md)</a>
+          <a href="/api/export/csv">Task Tracker (.csv)</a>
+          <a href="/api/export/ics">Calendar Reminders (.ics)</a>
+          <button type="button" onclick="window.print(); document.getElementById('exportDropdown').classList.add('hidden');">Print / Save as PDF</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: CREATE EVENT -->
+    <section class="view active" id="view-intake">
+      <div class="hero-intro">
+        <span class="eyebrow">Case Study 25 • AI Tools &amp; Prompt Engineering</span>
+        <h1>Plan any college event in seconds</h1>
+        <p>Enter 6 basic details below—or click a preset scenario—to run 5 connected AI prompts, check for room/budget conflicts, and set up automated task tracking.</p>
+      </div>
+
+      <div class="preset-section">
+        <div class="section-label">Try a ready-made scenario:</div>
+        <div class="preset-grid" id="scenarioCards"></div>
+      </div>
+
+      <form class="card form-card" id="eventForm">
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="event_name">Event Name</label>
+            <input id="event_name" type="text" placeholder="e.g., TechNova Annual Symposium 2026" required />
+          </div>
+
+          <div class="field">
+            <label for="event_date">Event Date</label>
+            <input id="event_date" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="audience_size">Expected Audience</label>
+            <input id="audience_size" type="number" min="10" placeholder="300" required />
+          </div>
+
+          <div class="field">
+            <label for="budget">Total Budget (INR)</label>
+            <input id="budget" type="number" min="0" step="500" placeholder="85000" required />
+          </div>
+
+          <div class="field">
+            <label for="venue">Venue Name</label>
+            <input id="venue" type="text" placeholder="Main Auditorium" required />
+          </div>
+
+          <div class="field span-2">
+            <label for="objectives">Event Objectives</label>
+            <textarea id="objectives" rows="2" placeholder="What should this event achieve?" required></textarea>
+          </div>
+        </div>
+
+        <details class="advanced-box">
+          <summary>+ Optional Settings (Volunteers, Hall Capacity, Parallel Tracks, API Key)</summary>
+          <div class="form-grid" style="margin-top:14px;">
+            <div class="field">
+              <label for="volunteer_count">Available Volunteers</label>
+              <input id="volunteer_count" type="number" min="1" placeholder="Auto" />
+            </div>
+            <div class="field">
+              <label for="venue_capacity">Hall Seat Capacity</label>
+              <input id="venue_capacity" type="number" placeholder="Auto-detected" />
+            </div>
+            <div class="field">
+              <label for="tracks">Parallel Tracks</label>
+              <input id="tracks" type="number" min="1" max="6" value="1" />
+            </div>
+            <div class="field">
+              <label for="provider">AI Prompt Engine</label>
+              <select id="provider">
+                <option value="local">Built-in Engine (Offline)</option>
+                <option value="openai">OpenAI (gpt-4o-mini)</option>
+                <option value="gemini">Google Gemini (2.5 Flash)</option>
+              </select>
+            </div>
+            <div class="field span-2 hidden" id="apiKeyGroup">
+              <label for="api_key">API Key (only for Live API mode)</label>
+              <input id="api_key" type="password" placeholder="sk-... or AIza..." />
+            </div>
+            <div class="field span-2">
+              <label for="special_notes">Special Constraints or Clashes</label>
+              <input id="special_notes" type="text" placeholder="e.g., Overlapping lab booking or strict budget freeze" />
+            </div>
+          </div>
+        </details>
+
+        <div class="form-footer">
+          <button type="submit" class="btn btn-primary btn-lg" id="btnGenerate">
+            Generate Complete Plan →
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- VIEW 2: EVENT PLAN -->
+    <section class="view" id="view-plan">
+      <div class="page-head">
+        <div>
+          <h1 id="planTitle">—</h1>
+          <p id="planSubtitle">—</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="switchView('automation')">Open Tasks &amp; Automation →</button>
+      </div>
+
+      <div class="kpi-grid" id="planKpis"></div>
+      <div class="alert-card hidden" id="planConflicts"></div>
+
+      <div class="grid-2">
+        <div class="card" id="budgetPanel"></div>
+        <div class="card" id="milestonePanel"></div>
+      </div>
+
+      <div class="card" id="runOfShowPanel"></div>
+    </section>
+
+    <!-- VIEW 3: 5-STEP AI PROMPTS -->
+    <section class="view" id="view-chain">
+      <div class="page-head">
+        <div>
+          <h1>How the 5 AI Prompts Work Together</h1>
+          <p>Each step passes structured JSON into the next step. Click any step to see what went in and what came out.</p>
+        </div>
+      </div>
+
+      <div class="chain-steps" id="chainStepper"></div>
+      <div class="card plain-summary" id="chainPlainSummary"></div>
+      <div class="grid-2" id="chainInspector"></div>
+    </section>
+
+    <!-- VIEW 4: TASKS & AUTOMATION -->
+    <section class="view" id="view-automation">
+      <div class="page-head">
+        <div>
+          <h1>Tasks &amp; Live Automation</h1>
+          <p>Tasks are auto-assigned, deadlines are watched automatically, and CSV/Calendar files stay synced.</p>
+        </div>
+      </div>
+
+      <div class="auto-flow-strip">
+        <div class="flow-pill"><strong>1. Auto-Assign</strong><span>6 teams &amp; volunteers</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-pill"><strong>2. Watch Deadlines</strong><span>Reminders &amp; escalations</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-pill"><strong>3. Sync Outputs</strong><span>CSV, Calendar &amp; Webhooks</span></div>
+      </div>
+
+      <div class="card control-card">
+        <div class="control-top">
+          <div>
+            <span class="muted-label">Simulated Date Clock</span>
+            <div class="clock-val" id="simDateDisplay">—</div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="btnRunSweep">Check Deadlines Now</button>
+            <button type="button" class="btn btn-soft" id="btnPlus3">Fast-Forward +3 Days</button>
+            <button type="button" class="btn btn-soft" id="btnPlus7">Fast-Forward +7 Days</button>
+            <button type="button" class="btn btn-ghost" id="btnResetClock">Reset Clock</button>
+          </div>
+        </div>
+        <div class="webhook-row">
+          <input id="webhookUrlInput" type="url" placeholder="Optional: Paste a Slack / Discord / Webhook URL to send live POST notifications..." />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" id="notificationsPanel"></div>
+        <div class="card" id="workloadPanel"></div>
+      </div>
+
+      <div class="card" id="taskTrackerPanel"></div>
+      <div class="card" id="auditLogPanel"></div>
+    </section>
+
+    <!-- VIEW 5: RISKS & EMAILS -->
+    <section class="view" id="view-risks">
+      <div class="page-head">
+        <div>
+          <h1>Risks, Ready-to-Send Emails &amp; Responsible AI</h1>
+          <p>Mitigation plans, safe placeholder email templates, and human approval checkpoints.</p>
+        </div>
+      </div>
+
+      <div class="card" id="commsPanel"></div>
+      <div class="card" id="riskTablePanel"></div>
+      <div class="card" id="raiPanel"></div>
+    </section>
+
+    <!-- VIEW 6: TEST CASES & FLOW -->
+    <section class="view" id="view-testing">
+      <div class="page-head">
+        <div>
+          <h1>5 Test Cases &amp; System Workflow</h1>
+          <p>Verify all 5 event scenarios—including tight budgets, hall overcrowding, and short deadlines.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnRunAllScenarios">Run All 5 Tests</button>
+      </div>
+
+      <div class="card" id="scenariosResultPanel"></div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">System Workflow Diagram</h3>
+        <img class="diagram-img" src="/docs/workflow_diagram.svg" alt="Workflow Diagram" />
+      </div>
+    </section>
+  </main>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
